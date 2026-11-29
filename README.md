@@ -38,7 +38,7 @@ The platform aims to make recycling simple, accessible and engaging while encour
 To run the project locally:
 
 1. Clone this repository:
-   `git clone https://github.com/YOUR-USERNAME/Local-Recycling-Guide.git`
+   'git clone https://github.com/akshitalpu6367-web/Local-Recycling-Guide.git'
 2. Open the project folder.
 3. Open `login.html` in your web browser.
 
