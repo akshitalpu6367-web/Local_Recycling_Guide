@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Recycling Guide (Admin)</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h3>♻️Eco-Guide</h3>
+    </div>
+    <nav class="navbar">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#management">User & Recyler Mgmt</a>
+        <a href="#pickup">Pickup Mgmt</a>
+        <a href="#recyling-approval">Recycling Center Approval</a>
+        <a href="#event">Events Mgmt</a>
+        <a href="#waste-complaint">Waste Complaints Mgmt </a>
+        <a href="#eco-points">Eco-Points & Website Statistics</a>
+    </nav>
+</header>
+
+<img src="recycle-sticker.svg" alt="5 R's of Recycling" class="sticker-img">
+
+
+<!-- ===== DASHBOARD ===== -->
+<section id="dashboard" class="page">
+    <div class="banner">
+        <h1>Welcome back, Admin! 👋</h1>
+        <p>
+            Manage recycling facilities, verify recyclers, review reports,
+            and help build a cleaner, greener community.
+        </p>
+    </div>
+</section>
+
+
+ <!--  Users & Recyclers -->
+<section id="management" class="page">
+    <div class="card">
+        <h3>👥 User &amp; Recycler Management</h3>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Name</th><th>Role</th><th>Status</th><th>Action</th></tr>
+                <tr>
+                    <td>Aman Singh</td><td>User</td><td>Active</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>GreenCycle Co.</td><td>Recycler</td><td>Pending</td>
+                    <td><button class="btn approve">Approve</button> <button class="btn danger">Block</button></td>
+                </tr>
+                <tr>
+                    <td>EcoPick Services</td><td>Recycler</td><td>Approved</td>
+                    <td><button class="btn danger">Block</button></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+ <!-- Pickups -->
+<section id="pickup" class="page">
+    <div class="card">
+        <h3>🚚 Pickup Management</h3>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Request</th><th>User</th><th>Status</th><th>Recycler</th></tr>
+                <tr>
+                    <td>#101</td><td>Aman Singh</td><td>Pending</td>
+                    <td>
+                        <select>
+                            <option>Select recycler</option>
+                            <option>GreenCycle Co.</option>
+                            <option>EcoPick Services</option>
+                        </select>
+                        <button class="btn approve">Assign</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#102</td><td>Simran Kaur</td><td>Completed</td>
+                    <td>EcoPick Services</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Recycling Centers -->
+<section id="recyling-approval" class="page">
+    <div class="card">
+        <h3>🏭 Recycling Center Approval</h3>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Center</th><th>Location</th><th>Status</th><th>Action</th></tr>
+                <tr>
+                    <td>City Recycling Hub</td><td>Model Town</td><td>Pending</td>
+                    <td>
+                        <button class="btn approve">Approve</button>
+                        <button class="btn danger">Reject</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Green Point Center</td><td>Civil Lines</td><td>Approved</td>
+                    <td>
+                        <button class="btn">Edit</button>
+                        <button class="btn danger">Remove</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+<!--  Events -->
+<section id="event" class="page">
+   <div class="card">
+        <h3>📅 Events Management</h3>
+        <button class="btn approve add-btn">+ Add New Event</button>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Event</th><th>Date</th><th>Participants</th><th>Action</th></tr>
+                <tr>
+                    <td>Clean City Drive</td><td>20 Nov 2026</td><td>45</td>
+                    <td>
+                        <button class="btn">Edit</button>
+                        <button class="btn danger">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Plastic-Free Week</td><td>05 Dec 2026</td><td>30</td>
+                    <td>
+                        <button class="btn">Edit</button>
+                        <button class="btn danger">Delete</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+<!--  Complaints -->
+<section id="waste-complaint" class="page">
+
+    <div class="card">
+        <h3>⚠️ Waste Complaints Management</h3>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Report</th><th>Location</th><th>Status</th><th>Action</th></tr>
+                <tr>
+                    <td>Overflowing bin</td><td>Sarabha Nagar</td><td>Pending</td>
+                    <td>
+                        <button class="btn approve">Mark Resolved</button>
+                        <button class="btn danger">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Illegal dumping</td><td>Ferozepur Road</td><td>Resolved</td>
+                    <td>
+                        <button class="btn">Mark Pending</button>
+                        <button class="btn danger">Delete</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+
+
+    
+
+<!--  Eco-Points & Statistics -->
+<section id="eco-points" class="page">
+    <div class="card">
+        <h3>📊 Eco-Points &amp; Website Statistics</h3>
+        <div class="stats">
+            <div class="stat"><span>120</span>Total Users</div>
+            <div class="stat"><span>15</span>Total Recyclers</div>
+            <div class="stat"><span>340</span>Total Pickups</div>
+            <div class="stat"><span>2,500 kg</span>Recycled Waste</div>
+            <div class="stat"><span>18,000</span>Eco-Points Given</div>
+        </div>
+    </div>
+</section>
+
+<!-- footer -->
+<footer class="site-footer">
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>♻️ Local Recycling Guide</h2>
+            <p>
+                Small steps, cleaner streets, and a greener future.
+                Let's make recycling easy for everyone!
+            </p>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Our Mission</h3>
+            <p>♻️ Reduce waste</p>
+            <p>🌱 Reuse resources</p>
+            <p>🌍 Protect our planet</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Local Recycling Guide | Made with 💚 for a greener planet</p>
+    </div>
+</footer>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Recycling Guide (Public user)</title>
+    <link rel="stylesheet" href="public.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+</head>
+<body>
+
+ <header>
+
+<!-- start: copy the header and body background  -->
+
+<!-- navbar -->
+    <div class="logo">
+        <h3>♻️Eco-Guide</h3>
+    </div>
+    <nav class="navbar">
+        <a href="#dashboard" >Dashboard</a>
+        <a href="#center finder" >Center Finder</a>
+        <a href="#eco points and rewards">Eco points and Rewards</a>
+        <a href="#events"> Events</a>
+        <a href="#recycling quiz" >Recycling Quiz</a>
+        <a href="#pickup request">Pickup Request</a>
+        <a href="#report problem">Report Problem</a>
+        <a href="#game">Game</a>
+    </nav>
+
+<!--end: copy the header and body background  -->
+</header>
+
+<img src="recycle-sticker.svg" alt="5 R's of Recycling" class="sticker-img">
+
+
+<!-- ========== DASHBOARD ========== -->
+<section id="dashboard" class="page">
+    <h1>Welcome back, Public User! 👋</h1>
+    <p>
+        Manage recycling facilities, verify recyclers, review reports,
+        and help build a cleaner, greener community.
+    </p>
+</section>
+
+
+<!-- ========== CENTER FINDER ========== -->
+<section id="center finder" class="page">
+    <h3 class="ft-section-title">📍 Local Recycling Center Finder</h3>
+    <p class="ft-sub">Find recycling and waste-handling facilities in Phagwara and nearby cities.</p>
+
+    <div class="ft-wrap">
+        <div class="ft-card">
+            <div class="ft-notice">⚠️ <b>Please call before you visit.</b> Opening hours and accepted materials are not confirmed. Map pins show the approximate area, so use "Open in Google Maps" for the exact spot.</div>
+
+            <div class="ft-controls">
+                <input type="search" id="ft-search" placeholder="Search by name, area or material...">
+                <select id="ft-area">
+                    <option value="all">All areas</option>
+                    <option>Phagwara</option>
+                    <option>Jalandhar</option>
+                    <option>Ludhiana</option>
+                </select>
+            </div>
+            <div class="ft-chips" id="ft-chips"></div>
+
+            <div class="ft-finder-grid">
+                <div>
+                    <div id="ft-map"></div>
+                    <div id="ft-map-fallback">The map could not load (internet needed). The list still works.</div>
+                </div>
+                <div id="ft-list"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== ECO POINTS ========== -->
+<section id="eco points and rewards" class="page">
+    <h3 class="ft-section-title">🏆 Eco-Points &amp; Rewards</h3>
+    <p class="ft-sub">Complete recycling challenges, earn points, collect badges and climb the leaderboard.</p>
+
+    <div class="ft-wrap">
+        <div class="ft-card">
+            <div class="ft-points-top">
+                <div>
+                    <div class="ft-big" id="ft-points">0</div>
+                    <div class="ft-muted">eco-points</div>
+                </div>
+                <div class="ft-progress">
+                    <div class="ft-progress-text"><b>Weekly goal</b><span id="ft-goal-text">0 / 100</span></div>
+                    <div class="ft-bar"><div id="ft-bar-fill"></div></div>
+                </div>
+                <button class="ft-btn ghost small" id="ft-points-reset" type="button">Reset</button>
+            </div>
+
+            <h4>Badges</h4>
+            <div class="ft-badges" id="ft-badges"></div>
+
+            <div class="ft-two">
+                <div>
+                    <h4>Recycling challenges</h4>
+                    <div id="ft-challenges"></div>
+                </div>
+                <div>
+                    <h4>Leaderboard</h4>
+                    <ol class="ft-board" id="ft-board"></ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== EVENTS ========== -->
+<section id="events" class="page">
+    <h3 class="ft-section-title">📅 Community Events &amp; Clean-Up Drives</h3>
+    <p class="ft-sub">Upcoming activities around Phagwara.</p>
+
+    <div class="ft-wrap">
+        <div class="ft-card">
+            <div class="ft-events" id="ft-events"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== QUIZ ========== -->
+<section id="recycling quiz" class="page">
+    <h3 class="ft-section-title">🧠 Recycling Quiz</h3>
+    <p class="ft-sub">Five quick questions to test what you know about sorting waste.</p>
+
+    <div class="ft-wrap">
+        <div class="ft-card" id="ft-quiz"></div>
+    </div>
+</section>
+
+
+<!-- ========== SYSTEM: PICKUP REQUEST + REPORT ========== -->
+<section id="pickup request" class="page">
+
+    <h3 class="ft-section-title">🚚 Request a Pickup</h3>
+    <p class="ft-sub">Have recyclable waste at home? Book a pickup and choose a date and time that suits you.</p>
+
+    <div class="ft-wrap">
+        <div class="ft-card">
+            <form id="pk-form" novalidate>
+                <div class="ft-form">
+                    <div class="ft-field">
+                        <label for="pk-name">Full name *</label>
+                        <input id="pk-name" type="text" maxlength="60">
+                        <span class="err" id="pk-err-name"></span>
+                    </div>
+                    <div class="ft-field">
+                        <label for="pk-phone">Phone number *</label>
+                        <input id="pk-phone" type="tel" placeholder="10-digit mobile number" maxlength="10">
+                        <span class="err" id="pk-err-phone"></span>
+                    </div>
+                    <div class="ft-field full">
+                        <label for="pk-address">Pickup address *</label>
+                        <input id="pk-address" type="text" placeholder="House no., street, area, landmark" maxlength="150">
+                        <span class="err" id="pk-err-address"></span>
+                    </div>
+                    <div class="ft-field">
+                        <label for="pk-material">Type of waste *</label>
+                        <select id="pk-material">
+                            <option value="">Select...</option>
+                            <option>Paper &amp; cardboard</option>
+                            <option>Plastic</option>
+                            <option>Metal scrap</option>
+                            <option>Glass</option>
+                            <option>E-waste</option>
+                            <option>Batteries</option>
+                            <option>Mixed dry waste</option>
+                        </select>
+                        <span class="err" id="pk-err-material"></span>
+                    </div>
+                    <div class="ft-field">
+                        <label for="pk-qty">Approximate quantity *</label>
+                        <select id="pk-qty">
+                            <option value="">Select...</option>
+                            <option>Small (under 5 kg)</option>
+                            <option>Medium (5 to 20 kg)</option>
+                            <option>Large (over 20 kg)</option>
+                        </select>
+                        <span class="err" id="pk-err-qty"></span>
+                    </div>
+                    <div class="ft-field">
+                        <label for="pk-date">Preferred date *</label>
+                        <input id="pk-date" type="date">
+                        <span class="err" id="pk-err-date"></span>
+                    </div>
+                    <div class="ft-field">
+                        <label for="pk-time">Preferred time *</label>
+                        <select id="pk-time">
+                            <option value="">Select...</option>
+                            <option>Morning (9 AM - 12 PM)</option>
+                            <option>Afternoon (12 PM - 4 PM)</option>
+                            <option>Evening (4 PM - 7 PM)</option>
+                        </select>
+                        <span class="err" id="pk-err-time"></span>
+                    </div>
+                    <div class="ft-field full">
+                        <label for="pk-notes">Notes (optional)</label>
+                        <textarea id="pk-notes" placeholder="Anything the collector should know, e.g. gate colour, floor number" maxlength="300"></textarea>
+                    </div>
+                    <div class="ft-field full ft-submit-row">
+                        <button class="ft-btn" type="submit">Request pickup</button>
+                        <span id="pk-status"></span>
+                    </div>
+                </div>
+            </form>
+
+            <h4 style="margin-top:22px">Your pickup requests</h4>
+            <ul class="ft-reports" id="pk-list"></ul>
+        </div>
+    </div>
+    </section>
+
+    <!-- ==========  REPORT ========== -->
+     <section id="report problem" class="page">
+    <h3 class="ft-section-title">🚮 Report a Waste Problem</h3>
+    <p class="ft-sub">Spotted an overflowing bin or illegal dumping? Fill in the details below.</p>
+
+    <div class="ft-wrap">
+        <div class="ft-card">
+            <form id="rp-form" novalidate>
+                <div class="ft-form">
+                    <div class="ft-field full">
+                        <label for="rp-location">Location *</label>
+                        <input id="rp-location" type="text" placeholder="Street, landmark or area, e.g. near the bus stand" maxlength="150">
+                        <span class="err" id="rp-err-location"></span>
+                    </div>
+                    <div class="ft-field">
+                        <label for="rp-type">Problem type *</label>
+                        <select id="rp-type">
+                            <option value="">Select...</option>
+                            <option>Overflowing bin</option>
+                            <option>Illegal dumping</option>
+                            <option>Burning of waste</option>
+                            <option>Plastic / mixed waste</option>
+                            <option>Construction debris</option>
+                            <option>E-waste dumped</option>
+                            <option>Other</option>
+                        </select>
+                        <span class="err" id="rp-err-type"></span>
+                    </div>
+                    <div class="ft-field">
+                        <label for="rp-photo">Photo (optional)</label>
+                        <input id="rp-photo" type="file" accept="image/*">
+                    </div>
+                    <div class="ft-field full">
+                        <label for="rp-desc">Description *</label>
+                        <textarea id="rp-desc" placeholder="What did you see? How long has it been there?" maxlength="500"></textarea>
+                        <span class="err" id="rp-err-desc"></span>
+                    </div>
+                    <div class="ft-field full ft-submit-row">
+                        <button class="ft-btn" type="submit">Submit report</button>
+                        <span id="rp-status"></span>
+                    </div>
+                </div>
+            </form>
+
+            <h4 style="margin-top:22px">Your recent reports</h4>
+            <ul class="ft-reports" id="rp-list"></ul>
+        </div>
+    </div>
+</section>
+
+<!-- ========== GAME ========== -->
+<section id="game" class="page">
+    <div class="container">
+
+    <div class="intro">
+        <h2>♻️ Recycling Guide Challenge</h2>
+        <p>Learn how to separate waste and protect our environment.</p>
+    </div>
+
+    <div class="scoreboard">
+
+        <div class="score-box">
+            <h3 id="score">0</h3>
+            <p>Your Score</p>
+        </div>
+
+        <div class="score-box">
+            <h3 id="remaining">15</h3>
+            <p>Items Remaining</p>
+        </div>
+
+        <div class="score-box">
+            <h3 id="mistakes">0</h3>
+            <p>Mistakes</p>
+        </div>
+
+    </div>
+
+    <div class="progress-area">
+        <strong>Game Progress</strong>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+    </div>
+
+    <div class="game-area">
+
+        <h2>🧹 Sort Your Waste!</h2>
+
+        <p class="game-instruction">
+            Drag the waste item into the correct recycling bin.
+        </p>
+
+        <div class="item-area" id="itemArea">
+
+            <div class="waste-item"
+                 id="wasteItem"
+                 draggable="true">
+
+                <span class="waste-emoji" id="itemEmoji">📰</span>
+
+                <strong id="itemName">Newspaper</strong>
+
+            </div>
+
+        </div>
+
+        <div class="bins-area">
+
+            <h3>Choose the Correct Bin</h3>
+
+            <div class="bins">
+
+                <div class="bin paper" data-type="paper">
+                    <span>📄</span>
+                    <strong>PAPER</strong>
+                    <small>Paper waste</small>
+                </div>
+
+                <div class="bin plastic" data-type="plastic">
+                    <span>🥤</span>
+                    <strong>PLASTIC</strong>
+                    <small>Plastic waste</small>
+                </div>
+
+                <div class="bin glass" data-type="glass">
+                    <span>🍾</span>
+                    <strong>GLASS</strong>
+                    <small>Glass waste</small>
+                </div>
+
+                <div class="bin metal" data-type="metal">
+                    <span>🥫</span>
+                    <strong>METAL</strong>
+                    <small>Metal waste</small>
+                </div>
+
+                <div class="bin organic" data-type="organic">
+                    <span>🍂</span>
+                    <strong>ORGANIC</strong>
+                    <small>Food and garden waste</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="feedback" id="feedback" aria-live="polite">
+        👋 Welcome! Start sorting your waste to earn points.
+    </div>
+
+    <div class="buttons">
+        <button onclick="showHint()">💡 Show Hint</button>
+        <button class="secondary" onclick="restartGame()">↻ Restart Game</button>
+    </div>
+
+    <div class="result" id="result">
+
+        <h2>🎉 Recycling Challenge Completed!</h2>
+
+        <p>Your Final Score</p>
+
+        <h3 id="finalScore">0 / 150</h3>
+
+        <p id="resultMessage"></p>
+
+        <div class="tips">
+            <h3 style="font-size:19px;color:#176b45;">
+                ♻️ Learn From Your Mistakes
+            </h3>
+            <div id="mistakeDetails"></div>
+        </div>
+
+        <button onclick="restartGame()" style="margin-top:20px;">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>♻️ Local Recycling Guide</h2>
+            <p>
+                Small steps, cleaner streets, and a greener future.
+                Let's make recycling easy for everyone!
+            </p>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Our Mission</h3>
+            <p>♻️ Reduce waste</p>
+            <p>🌱 Reuse resources</p>
+            <p>🌍 Protect our planet</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Local Recycling Guide | Made with 💚 for a greener planet</p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="public.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Recycling Guide (Recycler)</title>
+    <link rel="stylesheet" href="recycler.css">
+</head>
+<body>
+
+<header>
+
+<!-- start: copy the header and body background  -->
+
+<!-- navbar -->
+    <div class="logo">
+        <h3>♻️Eco-Guide</h3>
+    </div>
+    <nav class="navbar">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#center">Center</a>
+        <a href="#pickups">Pickups</a>
+        <a href="#events">Events</a>
+        <a href="#guide">Waste Guide</a>
+        <a href="#reports">Reports</a>
+        <a href="#game">Game</a>
+    </nav>
+
+<!--end: copy the header and body background  -->
+</header>
+
+<img src="recycle-sticker.svg" alt="5 R's of Recycling" class="sticker-img">
+
+
+<!-- Dashboard banner -->
+<section id="dashboard" class="page">
+    <h1>Welcome back, Recycler! 👋</h1>
+    <p>
+        Manage your recycling center, handle pickup requests,
+        and help build a cleaner, greener community.
+    </p>
+</section>
+
+
+<!-- Collection & Earnings Dashboard -->
+<section id="earnings" class="page">
+    <div class="ft-wrap">
+        <h3 class="ft-section-title">Collection & Earnings</h3>
+        <p class="ft-sub">View waste collected, total quantity and estimated earnings.</p>
+        <div class="ft-stats">
+            <div class="ft-card ft-stat">
+                <p>Waste Collected</p>
+                <strong>0</strong>
+                <p class="ft-muted">pickups completed</p>
+            </div>
+            <div class="ft-card ft-stat">
+                <p>Total Quantity</p>
+                <strong>0 kg</strong>
+                <p class="ft-muted">all waste types</p>
+            </div>
+            <div class="ft-card ft-stat">
+                <p>Estimated Earnings</p>
+                <strong>₹0</strong>
+                <p class="ft-muted">so far</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Manage Recycling Center -->
+<section id="center" class="page">
+    <div class="ft-wrap">
+        <h3 class="ft-section-title">📍 Manage Recycling Center</h3>
+        <p class="ft-sub">Add or update your center address, contact details, timings and accepted waste types.</p>
+        <div class="ft-card">
+            <div class="ft-form">
+                <div class="ft-field full">
+                    <label for="address">Address</label>
+                    <input type="text" id="address">
+                </div>
+                <div class="ft-field">
+                    <label for="phone">Contact Number</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="ft-field">
+                    <label for="open">Opening Time</label>
+                    <input type="time" id="open">
+                </div>
+                <div class="ft-field">
+                    <label for="close">Closing Time</label>
+                    <input type="time" id="close">
+                </div>
+                <div class="ft-field full">
+                    <label>Accepted Waste Types</label>
+                    <div class="ft-checks">
+                        <label><input type="checkbox"> Plastic</label>
+                        <label><input type="checkbox"> Paper</label>
+                        <label><input type="checkbox"> Glass</label>
+                        <label><input type="checkbox"> Metal</label>
+                        <label><input type="checkbox"> E-waste</label>
+                        <label><input type="checkbox"> Organic</label>
+                    </div>
+                </div>
+                <div class="ft-field full">
+                    <div class="ft-submit-row">
+                        <button class="ft-btn">Save Center Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Pickup Request Management -->
+<section id="pickups" class="page">
+    <div class="ft-wrap">
+        <h3 class="ft-section-title">🚚 Pickup Requests</h3>
+        <p class="ft-sub">View, accept, reject and complete pickup requests.</p>
+        <div class="ft-card ft-table-box">
+            <table>
+                <tr>
+                    <th>User</th>
+                    <th>Address</th>
+                    <th>Waste Type</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td colspan="5" class="empty">No pickup requests yet.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+<!-- Manage Community Events -->
+<section id="events" class="page">
+    <h3 class="ft-section-title">📅 Community Events &amp; Clean-Up Drives</h3>
+    <p class="ft-sub">Upcoming activities around Phagwara.</p>
+
+    <div class="ft-wrap">
+        <div class="ft-card">
+            <div class="ft-events" id="ft-events"></div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Waste Category Guide -->
+<section id="guide" class="page">
+    <div class="ft-wrap">
+        <h3 class="ft-section-title">🧠 Waste Category Guide</h3>
+        <p class="ft-sub">Know the waste categories and the correct way to sort them.</p>
+        <div class="ft-guide">
+            <div class="ft-card">
+                <h4>Plastic</h4>
+                <p>Rinse bottles and containers, remove caps and flatten them before sorting.</p>
+            </div>
+            <div class="ft-card">
+                <h4>Paper</h4>
+                <p>Keep paper dry and clean. Remove tape and staples. Greasy paper goes in organic waste.</p>
+            </div>
+            <div class="ft-card">
+                <h4>Glass</h4>
+                <p>Rinse jars and bottles and separate by colour. Keep ceramics and mirrors out.</p>
+            </div>
+            <div class="ft-card">
+                <h4>Metal</h4>
+                <p>Rinse cans and tins and crush them to save space.</p>
+            </div>
+            <div class="ft-card">
+                <h4>E-waste</h4>
+                <p>Never mix with normal waste. Keep batteries and gadgets in a separate box.</p>
+            </div>
+            <div class="ft-card">
+                <h4>Organic</h4>
+                <p>Food and garden waste can be composted. Do not pack it in plastic bags.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Waste Problem Reports -->
+<section id="reports" class="page">
+    <div class="ft-wrap">
+        <h3 class="ft-section-title">🚮 Waste Problem Reports</h3>
+        <p class="ft-sub">View public reports and update their resolution status.</p>
+        <div class="ft-card ft-table-box">
+            <table>
+                <tr>
+                    <th>Location</th>
+                    <th>Problem</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+                <tr>
+                    <td colspan="4" class="empty">No reports yet.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========GAME============= -->
+
+<section id="game" class="page">
+    <div class="container">
+
+    <div class="intro">
+        <h2>♻️ Recycling Guide Challenge</h2>
+        <p>Learn how to separate waste and protect our environment.</p>
+    </div>
+
+    <div class="scoreboard">
+
+        <div class="score-box">
+            <h3 id="score">0</h3>
+            <p>Your Score</p>
+        </div>
+
+        <div class="score-box">
+            <h3 id="remaining">15</h3>
+            <p>Items Remaining</p>
+        </div>
+
+        <div class="score-box">
+            <h3 id="mistakes">0</h3>
+            <p>Mistakes</p>
+        </div>
+
+    </div>
+
+    <div class="progress-area">
+        <strong>Game Progress</strong>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+    </div>
+
+    <div class="game-area">
+
+        <h2>🧹 Sort Your Waste!</h2>
+
+        <p class="game-instruction">
+            Drag the waste item into the correct recycling bin.
+        </p>
+
+        <div class="item-area" id="itemArea">
+
+            <div class="waste-item"
+                 id="wasteItem"
+                 draggable="true">
+
+                <span class="waste-emoji" id="itemEmoji">📰</span>
+
+                <strong id="itemName">Newspaper</strong>
+
+            </div>
+
+        </div>
+
+        <div class="bins-area">
+
+            <h3>Choose the Correct Bin</h3>
+
+            <div class="bins">
+
+                <div class="bin paper" data-type="paper">
+                    <span>📄</span>
+                    <strong>PAPER</strong>
+                    <small>Paper waste</small>
+                </div>
+
+                <div class="bin plastic" data-type="plastic">
+                    <span>🥤</span>
+                    <strong>PLASTIC</strong>
+                    <small>Plastic waste</small>
+                </div>
+
+                <div class="bin glass" data-type="glass">
+                    <span>🍾</span>
+                    <strong>GLASS</strong>
+                    <small>Glass waste</small>
+                </div>
+
+                <div class="bin metal" data-type="metal">
+                    <span>🥫</span>
+                    <strong>METAL</strong>
+                    <small>Metal waste</small>
+                </div>
+
+                <div class="bin organic" data-type="organic">
+                    <span>🍂</span>
+                    <strong>ORGANIC</strong>
+                    <small>Food and garden waste</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="feedback" id="feedback" aria-live="polite">
+        👋 Welcome! Start sorting your waste to earn points.
+    </div>
+
+    <div class="buttons">
+        <button onclick="showHint()">💡 Show Hint</button>
+        <button class="secondary" onclick="restartGame()">↻ Restart Game</button>
+    </div>
+
+    <div class="result" id="result">
+
+        <h2>🎉 Recycling Challenge Completed!</h2>
+
+        <p>Your Final Score</p>
+
+        <h3 id="finalScore">0 / 150</h3>
+
+        <p id="resultMessage"></p>
+
+        <div class="tips">
+            <h3 style="font-size:19px;color:#176b45;">
+                ♻️ Learn From Your Mistakes
+            </h3>
+            <div id="mistakeDetails"></div>
+        </div>
+
+        <button onclick="restartGame()" style="margin-top:20px;">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- ===========FOOTER=========== -->
+
+<footer class="site-footer">
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>♻️ Local Recycling Guide</h2>
+            <p>
+                Small steps, cleaner streets, and a greener future.
+                Let's make recycling easy for everyone!
+            </p>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Our Mission</h3>
+            <p>♻️ Reduce waste</p>
+            <p>🌱 Reuse resources</p>
+            <p>🌍 Protect our planet</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Local Recycling Guide | Made with 💚 for a greener planet</p>
+    </div>
+</footer>
+
+<script src="recycler.js"></script>
+</body>
+</html>

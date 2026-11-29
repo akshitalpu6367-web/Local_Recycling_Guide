@@ -1,0 +1,528 @@
+
+/* =========================================
+   1. GLOBAL STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background-image: url("recycle-background.svg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+
+
+/* =========================================
+   2. HEADER AND NAVBAR
+========================================= */
+
+header {
+    width: 100%;
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4%;
+    background: rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.logo h3 {
+    margin: 0;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    padding: 9px 10px;
+    border-radius: 100px;
+    transition: 0.3s ease;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(white, greenyellow);
+    color: black;
+}
+
+/* =========================================
+   3. PAGE LAYOUT
+========================================= */
+
+.page {
+    padding: 100px 40px 10px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+.page h2 {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 16px;
+    font-size: 30px;
+    color: white;
+}
+
+/* =========================================
+   4. STICKER IMAGE
+========================================= */
+
+.sticker-img {
+    position: absolute;
+    right: 10cap;
+    top: 100px;
+    width: 400px;
+    transform: rotate(10deg);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    cursor: pointer;
+    transition: transform 0.3s;
+    z-index: 5;
+}
+
+.sticker-img:hover {
+    transform: rotate(-8deg) scale(1.15);
+}
+
+/* =========================================
+   5. WELCOME BANNER
+========================================= */
+
+.banner {
+    width: 100%;
+    max-width: 700px;
+    min-height: 260px;
+    margin: 0 auto 20px;
+    padding: 80px;
+    position: relative;
+    right: 200px;
+    top: 100px;
+    z-index: 1;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 65, 39, 0.85),
+        rgba(42, 120, 69, 0.75)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.banner h1 {
+    font-size: 36px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.banner p {
+    color: #f0ffe9;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* =========================================
+   6. ADMIN CARDS
+========================================= */
+
+.card {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    padding: 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 65, 39, 0.88),
+        rgba(42, 120, 69, 0.78)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.card h3 {
+    color: #d9ffad;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #f0ffe9;
+    line-height: 1.6;
+}
+
+/* =========================================
+   7. TABLES
+========================================= */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 14px;
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+th {
+    color: #d9ffad;
+    font-weight: bold;
+}
+
+/* =========================================
+   8. BUTTONS
+========================================= */
+
+.btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+    background: linear-gradient(white, greenyellow);
+    color: #0d3a1e;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn.approve {
+    background: linear-gradient(white, greenyellow);
+    color: #0d3a1e;
+}
+
+.btn.danger {
+    background: #ff8a8a;
+    color: #501313;
+}
+
+.add-btn {
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   9. DROPDOWNS AND INPUTS
+========================================= */
+
+input,
+select,
+textarea {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.95);
+    color: #12301f;
+    font-size: 15px;
+    max-width: 100%;
+}
+
+td select {
+    width: auto;
+    min-width: 130px;
+    padding: 7px 14px;
+}
+
+/* =========================================
+   10. STATISTICS
+========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.stat {
+    padding: 22px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    color: #f0ffe9;
+}
+
+.stat span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: greenyellow;
+    margin: 8px 0;
+}
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.site-footer {
+    width: 100%;
+    margin-top: 60px;
+    padding: 45px 8% 0;
+    background: rgba(9, 45, 29, 0.95);
+    color: white;
+    border-top: 2px solid rgba(173, 255, 120, 0.7);
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    animation: footerFadeIn 1.2s ease;
+    transition: box-shadow 0.4s ease;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d9ffad,
+        #7dff91,
+        transparent
+    );
+    animation: greenLine 4s linear infinite;
+}
+
+.site-footer:hover {
+    box-shadow: 0 -8px 30px rgba(100, 255, 120, 0.25);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 35px;
+}
+
+.footer-brand {
+    flex: 2;
+    min-width: 220px;
+}
+
+.footer-brand h2 {
+    color: #d9ffad;
+    font-size: 24px;
+    margin-bottom: 15px;
+    transition: transform 0.4s ease, text-shadow 0.4s ease;
+}
+
+.footer-brand h2:hover {
+    transform: translateY(-5px);
+    text-shadow: 0 0 12px rgba(217, 255, 173, 0.8);
+}
+
+.footer-brand p {
+    color: #e5f5e9;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 350px;
+    transition: color 0.3s ease;
+}
+
+.footer-brand p:hover {
+    color: #d9ffad;
+}
+
+.footer-contact h3 {
+    color: #d9ffad;
+    margin-bottom: 15px;
+    font-size: 18px;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-contact h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #d9ffad;
+    transition: width 0.4s ease;
+}
+
+.footer-contact h3:hover::after {
+    width: 100%;
+}
+
+.footer-contact p {
+    color: #e5f5e9;
+    margin-bottom: 12px;
+    font-size: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-contact p:hover {
+    transform: translateX(10px);
+    color: #d9ffad;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px 0;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+.footer-bottom:hover {
+    background: rgba(217, 255, 173, 0.05);
+}
+
+.footer-bottom p {
+    color: #d8e8dc;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =========================================
+   12. ANIMATIONS
+========================================= */
+
+@keyframes footerFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes greenLine {
+    from {
+        left: -60%;
+    }
+
+    to {
+        left: 110%;
+    }
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .banner {
+        right: 0;
+        padding: 40px;
+    }
+
+    .sticker-img {
+        display: none;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 0 3%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navbar {
+        gap: 5px;
+        overflow-x: auto;
+    }
+
+    .navbar a {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    .banner {
+        padding: 25px;
+        min-height: auto;
+    }
+
+    .banner h1 {
+        font-size: 28px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    th,
+    td {
+        white-space: nowrap;
+    }
+
+}

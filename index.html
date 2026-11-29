@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Page</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <form id="loginForm" class="login-form">
+
+        <h1 class="login-title">Login</h1>
+
+        <!-- Username -->
+        <div class="input-box">
+            <input type="text" id="username"
+                placeholder="Username" required>
+        </div>
+
+        <!-- Password -->
+        <div class="input-box">
+            <input type="password" id="password"
+                placeholder="Password" required>
+        </div>
+
+        <!-- Select Role -->
+        <div class="page-links">
+
+            <h5 class="login-inoptions">Login as:</h5>
+
+            <select id="role" required>
+                <option value="" disabled selected>Select your role</option>
+                <option value="public-user">Public User</option>
+                <option value="recycler">Recycler</option>
+                <option value="admin">Admin</option>
+            </select>
+
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <p class="register">
+            Don't have an account?
+            <a href="#register">Register</a>
+        </p>
+
+    </form>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
